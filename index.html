@@ -103,7 +103,7 @@
     <p class="lead">A learner posts a doubt in their own words. Unblur matches it to people who already understand that subject, and within minutes they are on a video call together, in the browser. Helpers set their own price; Unblur keeps 10%. Every good answer can then keep helping, as an answer clip that others unlock.</p>
     <div class="pill-row">
       <span class="pill">1:1 video sessions</span><span class="pill">AI subject matching</span><span class="pill">AI notes &amp; transcripts</span>
-      <span class="pill">Answer clips</span><span class="pill">Teach-to-learn credits</span><span class="pill">Parent view</span>
+      <span class="pill">Answer clips with whiteboard replay</span><span class="pill">Teach-to-learn credits</span><span class="pill">Parent view</span>
       <span class="pill">Seminars</span><span class="pill">Group discussions</span><span class="pill">Public GD credential</span><span class="pill">10 languages</span>
     </div>
   </div>
@@ -156,7 +156,7 @@
 
   <h3 style="margin-top:48px">Growth loops no tutoring platform has</h3>
   <div class="grid2" style="margin-top:14px;gap:18px">
-    <div class="card"><div class="num">ANSWER CLIPS</div><h3>Answer once, earn again</h3><p>With both people's consent, AI finds the minute or two in a session where the doubt was actually explained and cuts it into an audio clip, with no faces or names. The next learner with the same doubt sees it while typing and can unlock it for ₹10 instead of booking a session. The helper earns 70% of every unlock, for as long as the clip stays up, and either person can withdraw it.</p></div>
+    <div class="card"><div class="num">ANSWER CLIPS</div><h3>Answer once, earn again</h3><p>With both people's consent, AI finds the minute or two in a session where the doubt was actually explained and cuts it into a clip: the audio, with the whiteboard replaying stroke by stroke beside it, and no faces or names. The next learner with the same doubt sees it while typing and can unlock it for ₹10 instead of booking a session. The helper earns 70% of every unlock, for as long as the clip stays up, and either person can withdraw it.</p></div>
     <div class="card"><div class="num">TEACH-TO-LEARN CREDITS</div><h3>Help someone, get helped</h3><p>One credit is one minute of help. Everyone starts with 30, and helping others for credits earns more. A student with no budget can still get an expert, and today's learner becomes tomorrow's helper. Credits carry no platform fee and are kept in an idempotent ledger that can never go negative.</p></div>
     <div class="card"><div class="num">PARENT VIEW</div><h3>Optional, controlled by the learner</h3><p>A learner can link a parent with a one-time code. The parent sees sessions and this month's spending, gets a note when a session is booked, and can set a monthly limit that the checkout enforces. Notes summaries are shared only if the learner chooses, and either side can remove the link.</p></div>
     <div class="card"><div class="num">PUBLIC CREDENTIAL</div><h3>A GD score you can put on a CV</h3><p>A learner can turn on a public page with their group discussion record (discussions, top-three finishes, speaking time, organised GDs) and how they help others. Every number comes from real activity on Unblur, so it is verified rather than self-reported. Off by default and never for under-13s.</p></div>
@@ -206,7 +206,8 @@
     <h2>One admin console</h2>
     <ul class="check">
       <li>Users, complaints, doubts, seminars and GDs</li>
-      <li>Revenue dashboard and payout ledger</li>
+      <li>Revenue analysis: any measure by any field, line, bar, pie and donut charts, filters, a day by hour heatmap and CSV export</li>
+      <li>Payout ledger</li>
       <li>Subject taxonomy management</li>
       <li>Communications, reports and logging</li>
       <li>Role-based access control for staff</li>
@@ -226,7 +227,7 @@
       <li><b>Subject suggestion:</b> reads the doubt and proposes subject and level from the taxonomy</li>
       <li><b>Semantic matching:</b> multilingual embeddings match by meaning, filtered to the same subject, with an LLM re-ranking step</li>
       <li><b>AI notes:</b> speech-to-text on the recording, then a summary, key points, action items, formulas and a cleaned transcript</li>
-      <li><b>Answer clips:</b> an LLM reads the timed transcript and picks the moment the doubt was explained; the same embeddings find clips for new doubts in the same subject</li>
+      <li><b>Answer clips:</b> an LLM reads the timed transcript and picks the moment the doubt was explained; the whiteboard from those minutes is rebuilt into a replay that follows the audio; the same embeddings find clips for new doubts in the same subject</li>
       <li><b>Privacy:</b> notes are opt-in and only go to people who were in the session</li>
       <li><b>Cost control:</b> hosted models with automatic fallback to self-hosted open models (Whisper, Qwen, BGE-M3)</li>
     </ul>
@@ -296,7 +297,7 @@
   </div>
 </div>
 <div class="wrap" style="margin-top:36px">
-  <div class="note"><b>About this demo.</b> The people, doubts, seminars and group discussions shown are demonstration data created for this recording, and payments run in sandbox mode, so no real money moves. Session lengths are shortened so each flow fits in a few minutes. The product is pre-launch and this page makes no claims about users or revenue.</div>
+  <div class="note"><b>About this demo.</b> The people, doubts, seminars and group discussions shown are demonstration data created for this recording, the payments in the admin revenue dashboard are generated sample data (named "Sample helper" and "Sample learner"), and payments run in sandbox mode, so no real money moves. Session lengths are shortened so each flow fits in a few minutes. The product is pre-launch and this page makes no claims about users or revenue.</div>
 </div>
 </section>
 
@@ -309,9 +310,9 @@
     ['02', 'ask', 'Ask a doubt, get matched', ['Learner home with journey and badges', 'Posting a doubt; AI suggests subject and level', 'Helper\'s feed filtered to their subjects', 'Offer with duration, price and time; sandbox checkout']],
     ['03', 'session', 'The live session', ['In-browser video call with recording notice', 'Shared whiteboard, live on both screens', 'Completion unlocks at 90% of booked time', 'Rating, and sharing the session as an answer clip']],
     ['04', 'notes', 'AI notes and transcripts', ['Notes delivered a few minutes after the call', 'Summary, key points and full transcript', 'Opt-in, shared only with participants']],
-    ['05', 'clips', 'Answer clips', ['AI cuts the moment the doubt was explained', 'Shown to the next learner while she types the same doubt', 'Unlocked for ₹10, 70% to the helper', 'The helper\'s clips and earnings']],
+    ['05', 'clips', 'Answer clips', ['AI cuts the moment the doubt was explained', 'The whiteboard replays in step with the voice', 'Shown to the next learner while she types the same doubt', 'Unlocked for ₹10, 70% to the helper', 'The helper\'s clips and earnings']],
     ['06', 'family', 'Credits and family', ['A helper offers his time for teach-to-learn credits', 'A teenager links her mother with a one-time code', 'Sessions, spend and a monthly limit for the parent', 'Paying in credits; the parent is told of the booking']],
-    ['07', 'safety', 'Trust, safety and operations', ['Reporting a problem within 30 minutes', 'Payout frozen until review', 'Admin reviews evidence and the recording per speaker', 'Ruling recorded in the audit log; revenue and payout views']],
+    ['07', 'safety', 'Trust, safety and operations', ['Reporting a problem within 30 minutes', 'Payout frozen until review', 'Admin reviews evidence and the recording per speaker', 'Ruling recorded in the audit log', 'Revenue analysis: charts, filters, heatmap, CSV (sample data)']],
     ['08', 'seminar', 'Seminars', ['Earned eligibility with visible progress', 'Registration and paid entry (90% to host)', 'Goes live and ends on schedule; attendance credited']],
     ['09', 'gd', 'Group discussions', ['Built-in rules: three mics, equal time, mute penalty', 'Server-timed speaking turns with a live countdown', 'Points as soon as everyone votes', 'A public, verified GD credential']],
     ['10', 'personal', 'Made for every learner', ['Ten themes chosen from age group and role', 'Ten languages; Hindi shown', 'Right-to-left layout for Arabic']],
