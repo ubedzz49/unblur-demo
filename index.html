@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unblur: Product Demo and Overview</title>
+<style>
+  :root {
+    --ink: #0f172a; --muted: #475569; --line: #e2e8f0; --soft: #f8fafc;
+    --navy: #0b1f3a; --navy2: #12305a; --accent: #2563eb; --accent2: #0ea5e9; --ok: #059669;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: #fff; }
+  a { color: var(--accent); }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(11,31,58,.96); backdrop-filter: blur(6px); }
+  nav .wrap { display: flex; align-items: center; gap: 26px; height: 58px; }
+  nav .brand { color: #fff; font-weight: 800; letter-spacing: .2px; font-size: 19px; text-decoration: none; margin-right: auto; }
+  nav .brand span { color: var(--accent2); }
+  nav a.l { color: #cbd5e1; text-decoration: none; font-size: 14px; }
+  nav a.l:hover { color: #fff; }
+  header.hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 60%, #1d4ed8 140%); color: #fff; padding: 72px 0 64px; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 48px; align-items: center; }
+  .eyebrow { text-transform: uppercase; letter-spacing: 2px; font-size: 12px; font-weight: 700; color: var(--accent2); }
+  h1 { font-size: 46px; line-height: 1.1; margin: 12px 0 18px; letter-spacing: -.5px; }
+  .hero p.lead { font-size: 18px; color: #dbe5f3; margin: 0 0 26px; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill { border: 1px solid rgba(255,255,255,.25); border-radius: 999px; padding: 5px 12px; font-size: 13px; color: #e2e8f0; }
+  .player { background: #000; border-radius: 12px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+  .player video { display: block; width: 100%; aspect-ratio: 16/10; background: #000; }
+  .cap { font-size: 13px; color: #b6c4d8; margin-top: 10px; }
+  section { padding: 72px 0; border-bottom: 1px solid var(--line); }
+  section.alt { background: var(--soft); }
+  h2 { font-size: 32px; margin: 6px 0 14px; letter-spacing: -.3px; }
+  h3 { font-size: 19px; margin: 0 0 8px; }
+  .sub { color: var(--muted); font-size: 17px; max-width: 760px; margin: 0 0 36px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .num { font-size: 13px; font-weight: 800; color: var(--accent); letter-spacing: 1px; }
+  .stat { text-align: left; }
+  .stat b { display: block; font-size: 30px; color: var(--navy); letter-spacing: -.5px; }
+  .stat span { color: var(--muted); font-size: 14px; }
+  .chapters { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .chap { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; }
+  .chap video { display: block; width: 100%; aspect-ratio: 16/10; background: #0b1f3a; }
+  .chap .meta { padding: 18px 20px 20px; }
+  .chap .meta .top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .chap .dur { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .chap ul { margin: 10px 0 0; padding-left: 18px; color: var(--muted); font-size: 14.5px; }
+  .chap ul li { margin: 3px 0; }
+  .tablewrap { overflow-x: auto; border-radius: 12px; }
+  table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 15px; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  th, td { text-align: left; padding: 13px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--navy); color: #fff; font-weight: 600; font-size: 14px; }
+  tr:last-child td { border-bottom: 0; }
+  .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; counter-reset: s; }
+  .flow div { position: relative; padding: 18px 16px 18px 18px; background: #fff; border: 1px solid var(--line); margin-right: -1px; }
+  .flow div:first-child { border-radius: 12px 0 0 12px; }
+  .flow div:last-child { border-radius: 0 12px 12px 0; }
+  .flow div b { display: block; font-size: 15px; margin-bottom: 4px; }
+  .flow div span { color: var(--muted); font-size: 13.5px; }
+  .flow div::before { counter-increment: s; content: counter(s); display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+  .check { list-style: none; padding: 0; margin: 0; }
+  .check li { padding: 7px 0 7px 28px; position: relative; color: var(--ink); font-size: 15px; border-bottom: 1px dashed var(--line); }
+  .check li:last-child { border-bottom: 0; }
+  .check li::before { content: "✓"; position: absolute; left: 4px; color: var(--ok); font-weight: 800; }
+  .todo li::before { content: "→"; color: var(--accent); }
+  .arch { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--navy); color: #dbe5f3; border-radius: 12px; padding: 24px; overflow-x: auto; white-space: pre; }
+  .note { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 18px 22px; color: #1e3a8a; font-size: 15px; }
+  footer { background: var(--navy); color: #94a3b8; padding: 36px 0; font-size: 14px; }
+  footer b { color: #fff; }
+  @media (max-width: 900px) {
+    .hero-grid, .grid2, .chapters { grid-template-columns: 1fr; }
+    .grid3, .grid4 { grid-template-columns: 1fr 1fr; }
+    .flow { grid-template-columns: 1fr; }
+    .flow div { border-radius: 0 !important; margin: 0 0 -1px; }
+    nav a.l { display: none; }
+    h1 { font-size: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#top">Un<span>blur</span></a>
+  <a class="l" href="#demo">Demo</a>
+  <a class="l" href="#problem">Problem</a>
+  <a class="l" href="#product">Product</a>
+  <a class="l" href="#model">Business model</a>
+  <a class="l" href="#trust">Trust</a>
+  <a class="l" href="#tech">Technology</a>
+  <a class="l" href="#status">Status</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap hero-grid">
+  <div>
+    <div class="eyebrow">Product demo · December 2026</div>
+    <h1>Live, one-to-one help for anyone stuck on something they are learning.</h1>
+    <p class="lead">A learner posts a doubt in their own words. Unblur matches it to people who already understand that subject, and within minutes they are on a video call together, in the browser. Helpers set their own price; Unblur keeps 10%. Every good answer can then keep helping, as an answer clip that others unlock.</p>
+    <div class="pill-row">
+      <span class="pill">1:1 video sessions</span><span class="pill">AI subject matching</span><span class="pill">AI notes &amp; transcripts</span>
+      <span class="pill">Answer clips</span><span class="pill">Teach-to-learn credits</span><span class="pill">Parent view</span>
+      <span class="pill">Seminars</span><span class="pill">Group discussions</span><span class="pill">Public GD credential</span><span class="pill">10 languages</span>
+    </div>
+  </div>
+  <div>
+    <div class="player"><video controls preload="metadata" poster="posters/01-welcome.jpg" src="videos/00-full-walkthrough.mp4"></video></div>
+    <div class="cap">Full product walkthrough with voice-over (<span data-dur="videos/00-full-walkthrough.mp4">all ten chapters</span>). Every screen is the working product, recorded end to end.</div>
+  </div>
+</div></header>
+
+<section id="glance"><div class="wrap">
+  <div class="grid4">
+    <div class="stat"><b>12</b><span>backend services, each with its own tests, including one gateway</span></div>
+    <div class="stat"><b>100+</b><span>subjects, exams and skills, across 200+ levels, in the matching taxonomy</span></div>
+    <div class="stat"><b>10</b><span>interface languages, including right-to-left Arabic</span></div>
+    <div class="stat"><b>10%</b><span>platform fee on sessions and seminars; the helper sets the price</span></div>
+  </div>
+</div></section>
+
+<section id="demo" class="alt"><div class="wrap">
+  <div class="eyebrow">Recorded demo</div>
+  <h2>Ten short chapters, one complete journey</h2>
+  <p class="sub">Each chapter follows real people through a real flow: Asha, a Class 12 student preparing for JEE, Ravi, a maths teacher who helps in his spare time, and Neha, a sixteen-year-old who joins during the demo, with her mother. Watch them in order, or jump to the part you care about.</p>
+  <div class="chapters" id="chapters"></div>
+</div></section>
+
+<section id="problem"><div class="wrap grid2">
+  <div>
+    <div class="eyebrow">The problem</div>
+    <h2>Getting unstuck is slow, expensive or impersonal</h2>
+    <p class="sub" style="margin-bottom:0">When a learner is stuck on one concept the night before an exam, the options are poor. Coaching classes and tutors are booked by the month, not by the question. Forums and recorded videos are free but slow, generic and one-way. Chatbots answer instantly, but they cannot see where the learner's reasoning went wrong, and they cannot build confidence the way a person can.</p>
+  </div>
+  <div>
+    <div class="eyebrow">Our answer</div>
+    <h2>A marketplace for minutes of expertise</h2>
+    <p class="sub" style="margin-bottom:0">Unblur sells help by the doubt. A learner pays only for the fifteen to sixty minutes they need, with someone who has proven they know the subject. Every helper starts as a learner too: anyone can list the subjects they are strong in, so the same people both ask and answer. That gives the network supply on both sides from day one.</p>
+  </div>
+</div></section>
+
+<section id="product" class="alt"><div class="wrap">
+  <div class="eyebrow">How it works</div>
+  <h2>From doubt to resolved in five steps</h2>
+  <p class="sub">The core loop shown in chapters 2 to 4; chapter 5 shows what happens to a good answer next.</p>
+  <div class="flow">
+    <div><b>Post a doubt</b><span>In plain words. AI suggests the subject and level so it reaches the right people.</span></div>
+    <div><b>Get offers</b><span>Matched helpers propose a duration, their price and a time. Offers sit side by side with rating and minutes resolved.</span></div>
+    <div><b>Pay and book</b><span>One all-inclusive price. The helper receives 90% after a 30-minute complaint window.</span></div>
+    <div><b>Meet live</b><span>Browser video call with a shared whiteboard. Nothing to install.</span></div>
+    <div><b>Keep the notes</b><span>Opt-in AI summary, key points, formulas and the full transcript after the call.</span></div>
+  </div>
+
+  <h3 style="margin-top:48px">Growth loops no tutoring platform has</h3>
+  <div class="grid2" style="margin-top:14px;gap:18px">
+    <div class="card"><div class="num">ANSWER CLIPS</div><h3>Answer once, earn again</h3><p>With both people's consent, AI finds the minute or two in a session where the doubt was actually explained and cuts it into an audio clip, with no faces or names. The next learner with the same doubt sees it while typing and can unlock it for ₹10 instead of booking a session. The helper earns 70% of every unlock, for as long as the clip stays up, and either person can withdraw it.</p></div>
+    <div class="card"><div class="num">TEACH-TO-LEARN CREDITS</div><h3>Help someone, get helped</h3><p>One credit is one minute of help. Everyone starts with 30, and helping others for credits earns more. A student with no budget can still get an expert, and today's learner becomes tomorrow's helper. Credits carry no platform fee and are kept in an idempotent ledger that can never go negative.</p></div>
+    <div class="card"><div class="num">PARENT VIEW</div><h3>Optional, controlled by the learner</h3><p>A learner can link a parent with a one-time code. The parent sees sessions and this month's spending, gets a note when a session is booked, and can set a monthly limit that the checkout enforces. Notes summaries are shared only if the learner chooses, and either side can remove the link.</p></div>
+    <div class="card"><div class="num">PUBLIC CREDENTIAL</div><h3>A GD score you can put on a CV</h3><p>A learner can turn on a public page with their group discussion record (discussions, top-three finishes, speaking time, organised GDs) and how they help others. Every number comes from real activity on Unblur, so it is verified rather than self-reported. Off by default and never for under-13s.</p></div>
+  </div>
+
+  <h3 style="margin-top:48px">Beyond one-to-one</h3>
+  <div class="grid3" style="margin-top:14px">
+    <div class="card"><div class="num">SEMINARS</div><h3>Live classes, earned</h3><p>Only proven helpers can host: 300 minutes resolved and a 3.5 average rating. Learners register and pay an entry fee. The room opens and closes on schedule, and attendees are credited with listening time.</p></div>
+    <div class="card"><div class="num">GROUP DISCUSSIONS</div><h3>Practise speaking</h3><p>Timed group discussions for interview and admissions practice. At most three people on the mic, an equal share of speaking time each, a mute penalty for running over, then peer voting into a public GD score.</p></div>
+    <div class="card"><div class="num">PERSONAL</div><h3>Made for every age</h3><p>Ten colour themes chosen by default from age group and role: playful for children, energetic for teenagers, calm for adults, and high contrast for accessibility. Ten languages, with names and user content left as written.</p></div>
+  </div>
+</div></section>
+
+<section id="model"><div class="wrap">
+  <div class="eyebrow">Business model</div>
+  <h2>Transaction revenue on every paid minute</h2>
+  <p class="sub">Helpers price their own time, which lets the market find the right rate for each subject and level. Unblur earns on every paid interaction and holds funds until each session is safely complete.</p>
+  <div class="tablewrap"><table>
+    <tr><th style="width:22%">Product</th><th style="width:26%">Who pays</th><th>Unblur's revenue</th><th style="width:26%">Payout</th></tr>
+    <tr><td><b>1:1 session</b></td><td>Learner pays the helper's quoted price</td><td>10% of the price</td><td>90% to the helper, released after a 30-minute complaint window</td></tr>
+    <tr><td><b>Seminar</b></td><td>Each attendee pays the entry fee</td><td>10% of each entry fee</td><td>90% to the host</td></tr>
+    <tr><td><b>Group discussion</b></td><td>Organiser pays a fixed creation fee (₹300 by default); participants pay an entry fee</td><td>The creation fee</td><td>All participant entry fees go to the organiser</td></tr>
+    <tr><td><b>Answer clip</b></td><td>The next learner with the same doubt, ₹10 per unlock</td><td>30% of each unlock</td><td>70% to the helper, paid straight away</td></tr>
+    <tr><td><b>Credits session</b></td><td>Learner pays in teach-to-learn credits, 1 credit a minute</td><td>None: credits build supply and retention</td><td>Credits to the helper after the complaint window</td></tr>
+    <tr><td><b>No-show</b></td><td colspan="3">If the helper does not attend, the learner is refunded automatically, based on who actually joined the call.</td></tr>
+  </table></div>
+  <p class="sub" style="margin:18px 0 0;font-size:14px">Answer clips turn one paid session into revenue that keeps coming without more helper time. Natural extensions, not yet built: selling credit packs, subscriptions for heavy learners, featured helper placement, and institutional plans for schools and coaching centres.</p>
+</div></section>
+
+<section id="trust" class="alt"><div class="wrap grid2">
+  <div>
+    <div class="eyebrow">Trust and safety</div>
+    <h2>Evidence-based moderation, built in</h2>
+    <ul class="check">
+      <li>Sessions are recorded with a visible notice to both sides</li>
+      <li>Either person can report a problem within 30 minutes; a report freezes the payout</li>
+      <li>Admins see the booking, the complaint and the recording, and can listen to each side separately</li>
+      <li>Every ruling (refund, partial refund or release) is written to an audit log with a note</li>
+      <li>Completion unlocks only after 90% of the booked time, so sessions cannot be cut short</li>
+      <li>Seminar hosting and GD organising are earned through minutes and ratings</li>
+      <li>Recordings are deleted soon after a session (an hour by default), unless a complaint is open or both people agreed to a clip</li>
+      <li>Optional parent link with a monthly spending limit; no clips or public pages for under-13s</li>
+    </ul>
+  </div>
+  <div>
+    <div class="eyebrow">Operations</div>
+    <h2>One admin console</h2>
+    <ul class="check">
+      <li>Users, complaints, doubts, seminars and GDs</li>
+      <li>Revenue dashboard and payout ledger</li>
+      <li>Subject taxonomy management</li>
+      <li>Communications, reports and logging</li>
+      <li>Role-based access control for staff</li>
+      <li>Audit log of every administrative action</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="ai"><div class="wrap grid2">
+  <div>
+    <div class="eyebrow">AI where it helps</div>
+    <h2>AI that supports people, not replaces them</h2>
+    <p class="sub" style="margin-bottom:0">The answer always comes from a person. AI does the work around it: understanding what a doubt is about, finding the right helpers for it, and turning a live conversation into notes the learner can revise from.</p>
+  </div>
+  <div>
+    <ul class="check">
+      <li><b>Subject suggestion:</b> reads the doubt and proposes subject and level from the taxonomy</li>
+      <li><b>Semantic matching:</b> multilingual embeddings match by meaning, filtered to the same subject, with an LLM re-ranking step</li>
+      <li><b>AI notes:</b> speech-to-text on the recording, then a summary, key points, action items, formulas and a cleaned transcript</li>
+      <li><b>Answer clips:</b> an LLM reads the timed transcript and picks the moment the doubt was explained; the same embeddings find clips for new doubts in the same subject</li>
+      <li><b>Privacy:</b> notes are opt-in and only go to people who were in the session</li>
+      <li><b>Cost control:</b> hosted models with automatic fallback to self-hosted open models (Whisper, Qwen, BGE-M3)</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="tech" class="alt"><div class="wrap">
+  <div class="eyebrow">Technology</div>
+  <h2>Built as a production system from day one</h2>
+  <p class="sub">Independent services that each own their data, a single gateway for authentication and rate limiting, and real-time video on open-source infrastructure.</p>
+  <div class="arch">  Browser (Next.js 16 · React 19 · 10 locales · 10 themes)
+        │
+        ▼
+  Gateway (Go): auth, rate limits, routing
+        │
+        ├── user-service ─────────── profiles, expertise, parent links, public profiles
+        ├── doubt-service ────────── doubts and feeds
+        ├── matching-service ─────── embeddings, same-subject filter, LLM rerank
+        ├── resolution-service ───── offers, bookings, completion, ratings, complaints
+        ├── payment-service ──────── checkout, fee policy, credits ledger, parent limits, holds
+        ├── meeting-service ──────── LiveKit rooms and per-user join tokens
+        ├── recording-service ────── session recording, retention, review access
+        ├── seminar-service ──────── registration, live lifecycle, attendance
+        ├── gd-service ───────────── speaking rules, server-timed turns, voting, points
+        ├── ai-notes-service ─────── speech-to-text, LLM notes, answer clips
+        └── notification-service ─── in-app and email
+
+  PostgreSQL + pgvector · Redis · S3-compatible storage · LiveKit + Egress · Docker</div>
+  <div class="grid3" style="margin-top:24px">
+    <div class="card"><h3>Quality</h3><p>Every service ships with unit tests. A separate integration suite exercises the whole system end to end, and every change goes through a reviewed pull request.</p></div>
+    <div class="card"><h3>Low running cost</h3><p>Open-source video (LiveKit) and self-hostable AI models keep the cost per session low and avoid lock-in to any single vendor.</p></div>
+    <div class="card"><h3>Ready to scale out</h3><p>Stateless services behind a gateway, with background sweeps for lifecycle events, scale out horizontally on any container platform.</p></div>
+  </div>
+  <h3 style="margin-top:40px">Data and performance</h3>
+  <div class="grid3" style="margin-top:14px">
+    <div class="card"><h3>Indexes that match the queries</h3><p>Composite indexes for each user's newest bookings, partial indexes for the background sweeps, and HNSW vector indexes for semantic search. Redundant indexes were found from database statistics and dropped.</p></div>
+    <div class="card"><h3>Caching where reads dominate</h3><p>The subject catalogue, read thousands of times a day, is cached in Redis and cleared on every change: 141 ms down to 6 ms. Public profiles and embeddings are cached too. Lists are loaded in one batch query, never one query per row.</p></div>
+    <div class="card"><h3>Safe under load</h3><p>Every service has a bounded connection pool with a statement timeout and its own name in the database, so one slow query cannot exhaust connections. Money and credits use idempotent ledgers and conditional updates, so a retry never charges twice.</p></div>
+  </div>
+  <p class="sub" style="margin:18px 0 0;font-size:14px">Code is organised with standard patterns: repositories per data store, a strategy per payment method and fee policy, cache decorators around repositories, a shared base for service-to-service calls, and small service classes for each feature, all behind interfaces so tests run without a database.</p>
+</div></section>
+
+<section id="status"><div class="wrap grid2">
+  <div>
+    <div class="eyebrow">Where we are</div>
+    <h2>Product complete, pre-launch</h2>
+    <ul class="check">
+      <li>Every flow in this demo is working software</li>
+      <li>1:1 sessions, payments, recording, complaints and refunds</li>
+      <li>Seminars and group discussions with automatic lifecycles</li>
+      <li>AI matching and AI notes</li>
+      <li>Admin console with audit trail</li>
+      <li>Personalised themes and ten languages</li>
+      <li>Answer clips, teach-to-learn credits, parent view and public GD credential</li>
+    </ul>
+  </div>
+  <div>
+    <div class="eyebrow">Next</div>
+    <h2>Road to launch</h2>
+    <ul class="check todo">
+      <li>Live payment gateway (Razorpay) and production email and SMS providers</li>
+      <li>Managed cloud deployment and monitoring</li>
+      <li>Helper verification and onboarding of a founding helper cohort</li>
+      <li>Pilot with Class 11–12 and JEE/NEET learners</li>
+      <li>Mobile apps built on the same APIs</li>
+    </ul>
+  </div>
+</div>
+<div class="wrap" style="margin-top:36px">
+  <div class="note"><b>About this demo.</b> The people, doubts, seminars and group discussions shown are demonstration data created for this recording, and payments run in sandbox mode, so no real money moves. Session lengths are shortened so each flow fits in a few minutes. The product is pre-launch and this page makes no claims about users or revenue.</div>
+</div>
+</section>
+
+<footer><div class="wrap"><b>Unblur</b> · Real people, real answers, in minutes.</div></footer>
+
+<script>
+  // chapter list mirrors investor-demo-src/build.cjs
+  const CHAPTERS = [
+    ['01', 'welcome', 'Welcome to Unblur', ['Landing page and value proposition', 'Passwordless sign-up with a one-time code', 'Onboarding: name, age group, goals and subjects', 'Theme picked automatically for the learner\'s age']],
+    ['02', 'ask', 'Ask a doubt, get matched', ['Learner home with journey and badges', 'Posting a doubt; AI suggests subject and level', 'Helper\'s feed filtered to their subjects', 'Offer with duration, price and time; sandbox checkout']],
+    ['03', 'session', 'The live session', ['In-browser video call with recording notice', 'Shared whiteboard, live on both screens', 'Completion unlocks at 90% of booked time', 'Rating, and sharing the session as an answer clip']],
+    ['04', 'notes', 'AI notes and transcripts', ['Notes delivered a few minutes after the call', 'Summary, key points and full transcript', 'Opt-in, shared only with participants']],
+    ['05', 'clips', 'Answer clips', ['AI cuts the moment the doubt was explained', 'Shown to the next learner while she types the same doubt', 'Unlocked for ₹10, 70% to the helper', 'The helper\'s clips and earnings']],
+    ['06', 'family', 'Credits and family', ['A helper offers his time for teach-to-learn credits', 'A teenager links her mother with a one-time code', 'Sessions, spend and a monthly limit for the parent', 'Paying in credits; the parent is told of the booking']],
+    ['07', 'safety', 'Trust, safety and operations', ['Reporting a problem within 30 minutes', 'Payout frozen until review', 'Admin reviews evidence and the recording per speaker', 'Ruling recorded in the audit log; revenue and payout views']],
+    ['08', 'seminar', 'Seminars', ['Earned eligibility with visible progress', 'Registration and paid entry (90% to host)', 'Goes live and ends on schedule; attendance credited']],
+    ['09', 'gd', 'Group discussions', ['Built-in rules: three mics, equal time, mute penalty', 'Server-timed speaking turns with a live countdown', 'Points as soon as everyone votes', 'A public, verified GD credential']],
+    ['10', 'personal', 'Made for every learner', ['Ten themes chosen from age group and role', 'Ten languages; Hindi shown', 'Right-to-left layout for Arabic']],
+  ];
+  const fmt = (s) => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
+  const box = document.getElementById('chapters');
+  for (const [num, id, title, points] of CHAPTERS) {
+    const el = document.createElement('article');
+    el.className = 'chap';
+    el.innerHTML = `<video controls preload="metadata" poster="posters/${num}-${id}.jpg" src="videos/${num}-${id}.mp4"></video>
+      <div class="meta"><div class="top"><div><div class="num">CHAPTER ${num}</div><h3>${title}</h3></div><span class="dur"></span></div>
+      <ul>${points.map((p) => `<li>${p}</li>`).join('')}</ul></div>`;
+    const v = el.querySelector('video');
+    v.addEventListener('loadedmetadata', () => { el.querySelector('.dur').textContent = fmt(v.duration); });
+    box.appendChild(el);
+  }
+  // only one video plays at a time
+  document.addEventListener('play', (e) => document.querySelectorAll('video').forEach((v) => v !== e.target && v.pause()), true);
+  const hero = document.querySelector('.player video');
+  hero.addEventListener('loadedmetadata', () => { document.querySelector('[data-dur]').textContent = fmt(hero.duration) + ', all ten chapters'; });
+</script>
+</body>
+</html>

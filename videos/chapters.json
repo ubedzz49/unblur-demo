@@ -1,0 +1,72 @@
+[
+ {
+  "id": "welcome",
+  "num": "01",
+  "title": "Welcome to Unblur",
+  "seconds": 72.24,
+  "file": "01-welcome.mp4"
+ },
+ {
+  "id": "ask",
+  "num": "02",
+  "title": "Ask a doubt, get matched",
+  "seconds": 107.4,
+  "file": "02-ask.mp4"
+ },
+ {
+  "id": "session",
+  "num": "03",
+  "title": "The live session",
+  "seconds": 179.97,
+  "file": "03-session.mp4"
+ },
+ {
+  "id": "notes",
+  "num": "04",
+  "title": "AI notes and transcripts",
+  "seconds": 30.12,
+  "file": "04-notes.mp4"
+ },
+ {
+  "id": "clips",
+  "num": "05",
+  "title": "Answer clips",
+  "seconds": 62.52,
+  "file": "05-clips.mp4"
+ },
+ {
+  "id": "family",
+  "num": "06",
+  "title": "Credits and family",
+  "seconds": 68.12,
+  "file": "06-family.mp4"
+ },
+ {
+  "id": "safety",
+  "num": "07",
+  "title": "Trust, safety and operations",
+  "seconds": 71.72,
+  "file": "07-safety.mp4"
+ },
+ {
+  "id": "seminar",
+  "num": "08",
+  "title": "Seminars",
+  "seconds": 46.76,
+  "file": "08-seminar.mp4"
+ },
+ {
+  "id": "gd",
+  "num": "09",
+  "title": "Group discussions",
+  "seconds": 93.76,
+  "file": "09-gd.mp4"
+ },
+ {
+  "id": "personal",
+  "num": "10",
+  "title": "Made for every learner",
+  "seconds": 55.4,
+  "file": "10-personal.mp4"
+ }
+]
